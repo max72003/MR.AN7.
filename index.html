@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>MR.AN7 TRAVEL — السفر الملكي الفاخر</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@latest/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/vazirmatn@latest/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@latest/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@latest/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/playfair-display@latest/700.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#070b14;--bg2:#0b1120;--card:rgba(255,255,255,.045);--line:rgba(212,175,55,.22);
+  --gold:#d4af37;--gold2:#f5d67b;--gold3:#a97e1c;--txt:#f2ecdd;--mut:#9aa3b5;
+  --font:'Cairo','Vazirmatn','Montserrat',system-ui,sans-serif;
+  --fontL:'Montserrat','Cairo',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{background:var(--bg);color:var(--txt);font-family:var(--font);overflow-x:clip;
+  background-image:radial-gradient(1000px 500px at 85% -10%,rgba(212,175,55,.08),transparent 60%),radial-gradient(800px 400px at -10% 30%,rgba(38,70,160,.12),transparent 60%)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+img,svg{max-width:100%}
+button,select,input{font-family:inherit}
+button{touch-action:manipulation;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold3),var(--gold));border-radius:9px}::-webkit-scrollbar-track{background:#0a0f1c}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold3),var(--gold2));z-index:400;box-shadow:0 0 10px rgba(212,175,55,.8)}
+
+/* flags */
+.fl{display:inline-flex;line-height:1;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));font-style:normal}
+.fchip{display:inline-grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:16px;padding:10px 14px;box-shadow:inset 0 0 22px rgba(212,175,55,.08),0 8px 22px rgba(0,0,0,.35)}
+
+/* ===== Header ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:120;display:flex;align-items:center;gap:12px;
+  padding:10px clamp(14px,4vw,40px);background:rgba(7,11,20,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logoimg{width:46px;height:46px;border-radius:50%;filter:drop-shadow(0 0 12px rgba(212,175,55,.45))}
+.wordmark{font-family:'Playfair Display',var(--fontL);font-weight:700;font-size:1.02rem;letter-spacing:1px;color:var(--gold2);line-height:1.15}
+.wordmark small{display:block;font-family:var(--fontL);font-weight:800;font-size:.55rem;letter-spacing:4px;color:var(--mut)}
+.hright{display:flex;align-items:center;gap:10px;margin-inline-start:auto;min-width:0}
+nav.dnav{display:none;gap:4px}
+nav.dnav a{color:var(--mut);text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 13px;border-radius:10px;transition:.3s;white-space:nowrap;position:relative}
+nav.dnav a::after{content:'';position:absolute;left:13px;right:13px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform:scaleX(0);transition:.3s}
+nav.dnav a:hover,nav.dnav a.on{color:var(--gold2)}
+nav.dnav a:hover::after,nav.dnav a.on::after{transform:scaleX(1)}
+@media(min-width:1024px){nav.dnav{display:flex}}
+@media(max-width:400px){.wordmark{display:none}}
+
+.langdd{position:relative}
+.langbtn{display:flex;align-items:center;gap:8px;background:#0d1424;border:1px solid var(--line);color:var(--gold2);border-radius:12px;padding:9px 13px;font-weight:800;font-size:.82rem;transition:.3s}
+.langbtn:hover{border-color:var(--gold)}
+.langbtn .caret{font-size:.65rem;opacity:.8}
+.langmenu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;background:#0d1424;border:1px solid var(--gold);border-radius:14px;overflow:hidden;display:none;min-width:152px;box-shadow:0 16px 44px rgba(0,0,0,.55);z-index:150}
+.langdd.open .langmenu{display:block;animation:fadeUp .25s}
+.langmenu button{display:flex;gap:9px;align-items:center;width:100%;background:none;border:none;color:var(--txt);padding:11px 15px;font-weight:700;font-size:.85rem;font-family:var(--font);transition:.2s}
+.langmenu button:hover,.langmenu button.on{background:rgba(212,175,55,.14);color:var(--gold2)}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:96vh;display:flex;align-items:center;padding:110px clamp(16px,5vw,60px) 70px;overflow:clip;scroll-margin-top:70px}
+.hero-bg{position:absolute;inset:0;background:url('https://image.qwenlm.ai/public_source/5fbcab9d-b1c5-42fa-b65b-6f722ab89797/13d99d500-b2ca-4f3a-9de1-9bdd24f96621.png') center 30%/cover no-repeat;opacity:.5;
+  -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;background:#fff;border-radius:50%;animation:twk ease-in-out infinite}
+@keyframes twk{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.95;transform:scale(1.15)}}
+.skyflip{position:absolute;inset:0;pointer-events:none;z-index:1}
+html[dir="rtl"] .skyflip{transform:scaleX(-1)}
+.miniplane{position:absolute;top:18%;left:-8%;font-size:20px;color:var(--gold2);filter:drop-shadow(0 0 9px rgba(245,214,123,.9));animation:cross 17s linear infinite;display:inline-block}
+.miniplane::after{content:'';position:absolute;top:50%;right:100%;width:130px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(245,214,123,.6))}
+@keyframes cross{0%{left:-8%;top:22%}50%{top:12%}100%{left:108%;top:26%}}
+.hero .grid{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:24px;max-width:1200px;margin:auto;width:100%;align-items:center}
+@media(min-width:1024px){.hero .grid{grid-template-columns:1.05fr .95fr}}
+.badge{display:inline-flex;align-items:center;gap:9px;background:rgba(212,175,55,.12);border:1px solid var(--line);color:var(--gold2);padding:7px 16px;border-radius:999px;font-size:.78rem;font-weight:700;width:max-content;animation:fadeUp .8s both}
+.badge .pulse{width:8px;height:8px;border-radius:50%;background:#7ef0b2;box-shadow:0 0 0 0 rgba(126,240,178,.6);animation:pl 1.8s infinite}
+@keyframes pl{70%{box-shadow:0 0 0 9px rgba(126,240,178,0)}100%{box-shadow:0 0 0 0 rgba(126,240,178,0)}}
+h1{font-size:clamp(1.9rem,5.4vw,3.5rem);font-weight:900;line-height:1.3;margin:16px 0 12px;background:linear-gradient(120deg,#fff6dd,var(--gold2) 40%,var(--gold) 70%,#fff2c0);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:fadeUp .9s .1s both,shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+.hero p{color:var(--mut);font-size:clamp(.95rem,1.6vw,1.08rem);line-height:1.95;max-width:560px;animation:fadeUp .9s .2s both}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;animation:fadeUp .9s .3s both}
+.btn{border:none;cursor:pointer;border-radius:14px;padding:14px 26px;font-weight:900;font-size:.95rem;transition:.3s;position:relative;overflow:hidden;text-decoration:none;display:inline-block;text-align:center}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:linear-gradient(135deg,#f7e8b0,#e0bd5a 45%,#b8860b);color:#1a1204;box-shadow:0 8px 26px rgba(212,175,55,.35)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(212,175,55,.5)}
+.btn-gold::after{content:'';position:absolute;top:0;height:100%;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s infinite}
+@keyframes shine{0%{left:-60%}60%{left:120%}100%{left:120%}}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(212,175,55,.1);transform:translateY(-3px)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px;animation:fadeUp .9s .4s both}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 18px;font-size:.78rem;font-weight:700;color:var(--mut);backdrop-filter:blur(6px)}
+.stat b{color:var(--gold2);font-size:.95rem}
+.scrolldown{position:absolute;bottom:16px;left:50%;color:var(--gold2);opacity:.85;animation:bob 1.7s infinite;z-index:2;text-decoration:none}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,9px)}}
+.scrolldown svg{width:22px;height:22px}
+
+/* plane scene */
+.scene{position:relative;min-height:320px;display:flex;align-items:center;justify-content:center}
+.cloud{position:absolute;background:radial-gradient(closest-side,rgba(255,255,255,.13),transparent);border-radius:50%;filter:blur(6px);animation:drift linear infinite;pointer-events:none;left:-30%}
+@keyframes drift{from{left:-35%}to{left:110%}}
+.plane-wrap{position:relative;z-index:3;animation:flyIn 2s cubic-bezier(.2,.8,.3,1) both}
+.plane-flip{position:relative}
+html[dir="rtl"] .plane-flip{transform:scaleX(-1)}
+.plane-float{animation:pFloat 5s ease-in-out infinite alternate}
+.plane-svg{width:min(560px,88vw);display:block;filter:drop-shadow(0 18px 42px rgba(212,175,55,.28))}
+.beacon{animation:blink 1.6s infinite}
+.beacon.g{animation-delay:.8s}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.12}}
+.trails{position:absolute;inset:0;pointer-events:none}
+.trails i{position:absolute;border-radius:99px;height:3px;background:linear-gradient(90deg,transparent,rgba(245,214,123,.9));transform-origin:right center;animation:tpulse 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(245,214,123,.7))}
+.trails i:nth-child(1){left:-36%;top:45%;width:38%}
+.trails i:nth-child(2){left:-24%;top:56%;width:26%;animation-delay:.5s}
+.trails i:nth-child(3){left:-30%;top:33%;width:22%;animation-delay:1s}
+@keyframes tpulse{0%,100%{opacity:.15;transform:scaleX(.55)}50%{opacity:.95;transform:scaleX(1)}}
+@keyframes pFloat{from{transform:translateY(-12px) rotate(-1deg)}to{transform:translateY(14px) rotate(1.3deg)}}
+@keyframes flyIn{from{opacity:0;transform:translateX(-12%)}to{opacity:1;transform:none}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(11,17,32,.6);direction:ltr}
+.mtrack{display:flex;width:max-content;padding:12px 0;animation:mq 50s linear infinite}
+.marquee:hover .mtrack{animation-play-state:paused}
+.mtrack span{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:.85rem;font-weight:700;white-space:nowrap;margin-right:36px}
+.mtrack i{font-style:normal;color:var(--gold2)}
+.mtrack .fl{font-size:1.15rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ===== Sections ===== */
+section{padding:74px clamp(16px,5vw,60px);scroll-margin-top:86px;max-width:1240px;margin:auto}
+.shead{text-align:center;margin-bottom:38px}
+.orn{display:flex;align-items:center;justify-content:center;gap:12px;color:var(--gold);margin-bottom:12px;font-size:.8rem}
+.orn::before,.orn::after{content:'';height:1px;width:56px}
+.orn::before{background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.shead h2{font-size:clamp(1.45rem,3.4vw,2.3rem);font-weight:900;background:linear-gradient(120deg,#fff6dd,var(--gold2),var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shimmer 6s linear infinite}
+.shead p{color:var(--mut);margin-top:8px;font-size:.93rem}
+.reveal{opacity:0;transform:translateY(26px);transition:.8s cubic-bezier(.2,.7,.3,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* services */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 20px;text-align:center;transition:.35s;position:relative;overflow:hidden}
+.scard::before{content:'';position:absolute;inset:0;background:radial-gradient(200px 110px at 50% 0%,rgba(212,175,55,.16),transparent);opacity:0;transition:.4s}
+.scard:hover{transform:translateY(-7px);border-color:var(--gold)}
+.scard:hover::before{opacity:1}
+.scard .num{position:absolute;top:12px;inset-inline-end:14px;font-family:var(--fontL);font-weight:800;font-size:.7rem;color:rgba(212,175,55,.5)}
+.sicon{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;color:var(--gold2);background:linear-gradient(135deg,rgba(212,175,55,.25),rgba(212,175,55,.06));border:1px solid var(--line);box-shadow:inset 0 0 18px rgba(212,175,55,.15)}
+.sicon svg{width:28px;height:28px}
+.scard h3{font-size:.98rem;color:var(--gold2);margin-bottom:8px}
+.scard p{color:var(--mut);font-size:.82rem;line-height:1.85}
+
+/* destinations */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:56px}
+.fcard{position:relative;border-radius:20px;padding:26px 20px;text-align:center;cursor:pointer;border:1px solid transparent;transition:.35s;overflow:hidden;background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(11,17,32,.9))}
+.fcard::after{content:'';position:absolute;top:0;height:100%;width:45%;left:-70%;background:linear-gradient(100deg,transparent,rgba(245,214,123,.14),transparent);transition:.7s}
+.fcard:hover::after{left:125%}
+.fcard:hover,.fcard:focus-visible{transform:translateY(-7px) scale(1.01);border-color:var(--gold);box-shadow:0 18px 44px rgba(212,175,55,.18)}
+.fcard .fchip{font-size:52px;border-radius:20px;padding:12px 18px;background:rgba(255,255,255,.05)}
+.fcard h3{margin:12px 0 4px;font-size:1.12rem}
+.fcard .cap{color:var(--mut);font-size:.78rem}
+.pbadge{display:inline-block;margin-top:12px;padding:6px 18px;border-radius:999px;font-weight:900;color:#1a1204;background:linear-gradient(135deg,#f7e8b0,var(--gold));box-shadow:0 4px 16px rgba(212,175,55,.4)}
+.vfile{display:block;margin-top:10px;color:var(--gold2);font-size:.74rem;font-weight:700;opacity:.85}
+.chips{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:8px 20px;font-weight:800;font-size:.78rem;transition:.3s}
+.chip.on{background:linear-gradient(135deg,#f7e8b0,var(--gold));color:#1a1204;border-color:transparent;box-shadow:0 6px 18px rgba(212,175,55,.35)}
+.searchwrap{max-width:460px;margin:0 auto 26px;position:relative}
+.searchwrap svg{position:absolute;inset-inline-start:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--gold);opacity:.8;pointer-events:none}
+.searchwrap input{width:100%;background:#0d1424;border:1px solid var(--line);border-radius:14px;padding:13px 18px;padding-inline-start:44px;color:var(--txt);font-size:.9rem;outline:none;transition:.3s}
+.searchwrap input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.egrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:13px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 10px;text-align:center;cursor:pointer;transition:.3s}
+.ccard:hover,.ccard:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 12px 30px rgba(212,175,55,.14)}
+.ccard .fl{font-size:38px}
+.ccard h4{font-size:.85rem;margin:9px 0 2px}
+.ccard .cap{color:var(--mut);font-size:.68rem}
+.ccard .pp{margin-top:8px;font-weight:900;color:var(--gold2);font-size:.85rem}
+.noresult{grid-column:1/-1;text-align:center;color:var(--mut);padding:26px;font-weight:700}
+
+/* booking */
+.bwrap{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:980px){.bwrap{grid-template-columns:1.2fr .8fr}}
+.steps{display:flex;gap:10px;justify-content:center;margin-bottom:26px;flex-wrap:wrap}
+.step{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:.78rem;font-weight:700;color:var(--mut);transition:.4s}
+.step b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#101a30;border:1px solid var(--line);font-size:.7rem}
+.step.active{color:var(--gold2);border-color:var(--gold)}
+.step.active b{background:linear-gradient(135deg,#f7e8b0,var(--gold));color:#1a1204;border-color:transparent}
+.step.done{color:#7ef0b2;border-color:rgba(126,240,178,.4)}
+.step.done b{background:#123524;color:#7ef0b2;border-color:transparent}
+.formcard{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,34px)}
+.frow{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:640px){.frow{grid-template-columns:1fr 1fr}}
+.fg{display:flex;flex-direction:column;gap:6px}
+.fg label{font-size:.77rem;font-weight:700;color:var(--gold2)}
+.iwrap{position:relative}
+.iwrap>svg{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--gold);opacity:.85;pointer-events:none}
+.iwrap input,.iwrap select{background:#0d1424;border:1px solid var(--line);border-radius:12px;padding:12px 14px;padding-inline-start:40px;color:var(--txt);font-size:.9rem;outline:none;transition:.3s;width:100%}
+.iwrap input:focus,.iwrap select:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,175,55,.15)}
+.iwrap input.err,.iwrap select.err{border-color:#e05252;box-shadow:0 0 0 3px rgba(224,82,82,.15)}
+.ferr{color:#ff9d9d;font-size:.7rem;min-height:15px}
+@media (max-width:640px){.iwrap input,.iwrap select,.searchwrap input{font-size:16px}}
+.sumcard{background:linear-gradient(160deg,rgba(212,175,55,.14),rgba(11,17,32,.92));border:1px solid var(--gold);border-radius:22px;padding:26px;position:sticky;top:96px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.sumcard h3{color:var(--gold2);margin-bottom:14px;font-size:1.05rem}
+.sumrow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
+.sumrow:last-of-type{border:none}
+.sumrow .k{color:var(--mut)}
+.sumrow .v{font-weight:900}
+.sumprice{font-size:1.6rem;font-weight:900;color:var(--gold2)}
+.inc{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.inc li{list-style:none;color:var(--mut);font-size:.8rem;display:flex;gap:8px;align-items:center}
+.inc li::before{content:'✔';color:var(--gold2);font-size:.7rem}
+
+/* payment */
+.pgrid{display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:1020px){.pgrid{grid-template-columns:1.15fr .85fr}}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.5vw,30px)}
+.pcard h3{color:var(--gold2);font-size:1.03rem;margin-bottom:6px}
+.pcard .sub{color:var(--mut);font-size:.8rem;margin-bottom:18px;line-height:1.8}
+.nets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.net{padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--txt);font-weight:800;font-size:.76rem;transition:.3s;display:flex;align-items:center;gap:7px}
+.net .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.net.on{background:linear-gradient(135deg,#f7e8b0,var(--gold));color:#1a1204;border-color:transparent}
+.addrbox{background:#0d1424;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.addrbox code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.78rem;word-break:break-all;color:#ffe9a8;flex:1;min-width:200px}
+.copybtn{background:rgba(212,175,55,.15);border:1px solid var(--line);color:var(--gold2);border-radius:10px;padding:9px 16px;font-weight:800;font-size:.76rem;transition:.3s;flex-shrink:0}
+.copybtn:hover{background:var(--gold);color:#1a1204}
+.qrrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.qrbox{background:#fff;border-radius:14px;padding:10px;width:170px;height:170px;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4),0 0 0 3px rgba(212,175,55,.5);flex-shrink:0}
+.qrbox img,.qrbox canvas{width:150px!important;height:150px!important}
+.qrbox code{font-size:.55rem;word-break:break-all;color:#111;text-align:center}
+.qrmeta{flex:1;min-width:180px;display:flex;flex-direction:column;gap:10px;font-size:.85rem}
+.qrmeta b{color:var(--gold2)}
+.amt{font-size:1.5rem;font-weight:900;color:var(--gold2)}
+.warn{margin-top:16px;background:rgba(224,82,82,.1);border:1px solid rgba(224,82,82,.35);color:#ffb1b1;border-radius:12px;padding:11px 14px;font-size:.77rem;font-weight:700;line-height:1.8}
+.lgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:430px){.lgrid{grid-template-columns:1fr}}
+.lbtn{display:flex;align-items:center;gap:10px;background:#0d1424;border:1px solid var(--line);border-radius:14px;padding:12px;color:var(--txt);font-weight:800;font-size:.78rem;transition:.3s;text-align:start}
+.lbtn:hover{border-color:var(--gold);transform:translateY(-3px)}
+.lbtn .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:900;font-size:.68rem;font-family:var(--fontL);flex-shrink:0}
+.rcbox{margin-top:22px;border:2px dashed var(--line);border-radius:16px;padding:18px;text-align:center;transition:.3s}
+.rcbox:hover{border-color:var(--gold)}
+.rcbox.drag{border-color:var(--gold);background:rgba(212,175,55,.07)}
+.rcbox label{cursor:pointer;display:block;color:var(--mut);font-size:.82rem;font-weight:700}
+.rcbox .upic{font-size:2rem;display:block;margin-bottom:8px}
+#receiptPrev{max-width:120px;border-radius:12px;margin-top:12px;border:1px solid var(--gold);display:none;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.w100{width:100%;margin-top:16px}
+
+/* contact + footer */
+.contact-card{background:linear-gradient(160deg,rgba(212,175,55,.16),rgba(11,17,32,.92));border:1px solid var(--gold);border-radius:24px;padding:44px 26px;text-align:center;position:relative;overflow:hidden}
+.contact-card::before{content:'';position:absolute;top:-60%;left:-20%;width:140%;height:100%;background:radial-gradient(closest-side,rgba(42,171,238,.12),transparent);pointer-events:none}
+.contact-card .tgic{width:70px;height:70px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2AABEE,#1c86c4);box-shadow:0 12px 34px rgba(42,171,238,.4)}
+.contact-card .tgic svg{width:32px;height:32px;color:#fff}
+footer{border-top:1px solid var(--line);padding:34px 20px 44px;text-align:center;color:var(--mut);font-size:.8rem}
+footer .logoimg{width:54px;height:54px;margin-bottom:10px}
+footer .wm{font-family:'Playfair Display',var(--fontL);color:var(--gold2);font-weight:700;letter-spacing:1px}
+footer .wm small{display:block;font-family:var(--fontL);font-weight:800;font-size:.55rem;letter-spacing:4px;color:var(--mut)}
+.flinks{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.flinks a{color:var(--mut);text-decoration:none;font-weight:700;font-size:.78rem;transition:.3s}
+.flinks a:hover{color:var(--gold2)}
+
+/* bottom nav + fab */
+.bnav{position:fixed;bottom:0;left:0;right:0;z-index:130;display:flex;justify-content:space-around;background:rgba(7,11,20,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mut);text-decoration:none;font-size:.6rem;font-weight:800;padding:4px 10px;border-radius:12px;transition:.3s}
+.bnav a svg{width:21px;height:21px}
+.bnav a.on{color:var(--gold2)}
+.bnav a.on svg{filter:drop-shadow(0 0 8px rgba(212,175,55,.7))}
+@media(min-width:1024px){.bnav{display:none}}
+@media(max-width:1023px){body{padding-bottom:74px}}
+.fab{position:fixed;bottom:92px;inset-inline-end:16px;z-index:140;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#2AABEE,#1c86c4);box-shadow:0 10px 30px rgba(42,171,238,.45);transition:.3s;text-decoration:none}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:26px;height:26px;color:#fff}
+.fab::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(42,171,238,.5);animation:ring 2s infinite}
+@keyframes ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.3);opacity:0}}
+@media(min-width:1024px){.fab{bottom:26px}}
+
+/* modal */
+.overlay{position:fixed;inset:0;z-index:200;background:rgba(4,6,12,.78);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:.35s}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{width:min(480px,94vw);max-height:86vh;overflow:auto;background:linear-gradient(180deg,#0e1526,#090d18);border:1px solid var(--gold);border-radius:24px;padding:30px 24px;transform:translateY(26px) scale(.96);transition:.4s cubic-bezier(.2,.8,.3,1)}
+.overlay.show .modal{transform:none}
+.mhead{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.mhead .fchip{font-size:44px}
+.mhead h3{font-size:1.25rem;color:var(--gold2)}
+.mhead .cap{color:var(--mut);font-size:.83rem}
+.mclose{margin-inline-start:auto;background:none;border:1px solid var(--line);color:var(--mut);width:36px;height:36px;border-radius:50%;font-size:1rem;transition:.3s;flex-shrink:0}
+.mclose:hover{color:#fff;border-color:#fff}
+.mbadges{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mbadge{background:rgba(212,175,55,.12);border:1px solid var(--line);color:var(--gold2);font-size:.7rem;font-weight:800;border-radius:999px;padding:5px 12px}
+
+/* toast */
+.toast{position:fixed;bottom:110px;left:50%;transform:translate(-50%,20px);z-index:300;background:linear-gradient(135deg,#1a2340,#0d1424);border:1px solid var(--gold);color:var(--gold2);border-radius:14px;padding:13px 22px;font-weight:800;font-size:.83rem;opacity:0;pointer-events:none;transition:.4s;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:1024px){.toast{bottom:30px}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="lgGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7e8b0"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#8a651c"/>
+    </linearGradient>
+    <symbol id="logoSym" viewBox="0 0 100 100">
+      <circle cx="50" cy="50" r="48" fill="#0b1120"/>
+      <circle cx="50" cy="50" r="46" fill="none" stroke="url(#lgGold)" stroke-width="2.6"/>
+      <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(212,175,55,.35)" stroke-width="1"/>
+      <path d="M50 64 C34 63 21 55 14 42 C28 48 41 50 50 49 Z" fill="url(#lgGold)"/>
+      <path d="M50 64 C66 63 79 55 86 42 C72 48 59 50 50 49 Z" fill="url(#lgGold)"/>
+      <path d="M36 34 L41 24 L46 31 L50 21 L54 31 L59 24 L64 34 Z" fill="url(#lgGold)"/>
+      <rect x="36" y="34" width="28" height="3.4" rx="1.7" fill="url(#lgGold)"/>
+      <path d="M50 41 C52.5 47 53.5 53 52.6 60 L57 66 L50 63.4 L43 66 L47.4 60 C46.5 53 47.5 47 50 41 Z" fill="url(#lgGold)"/>
+      <circle cx="20" cy="63" r="1.6" fill="#f5d67b"/><circle cx="80" cy="63" r="1.6" fill="#f5d67b"/><circle cx="50" cy="80" r="1.8" fill="#f5d67b"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="progress"></div>
+
+<header>
+  <a class="logo" href="#home" data-go="home">
+    <svg class="logoimg" viewBox="0 0 100 100" aria-label="MR.AN7 TRAVEL"><use href="#logoSym" xlink:href="#logoSym"/></svg>
+    <span class="wordmark">MR.AN7<small>TRAVEL</small></span>
+  </a>
+  <div class="hright">
+    <nav class="dnav">
+      <a href="#home" data-go="home" data-i18n="nav_home" data-sec="home"></a>
+      <a href="#services" data-go="services" data-i18n="nav_services" data-sec="services"></a>
+      <a href="#destinations" data-go="destinations" data-i18n="nav_dest" data-sec="destinations"></a>
+      <a href="#booking" data-go="booking" data-i18n="nav_book" data-sec="booking"></a>
+      <a href="#payment" data-go="payment" data-i18n="nav_pay" data-sec="payment"></a>
+      <a href="#contact" data-go="contact" data-i18n="nav_contact" data-sec="contact"></a>
+    </nav>
+    <div class="langdd" id="langDd">
+      <button type="button" class="langbtn" id="langBtn" aria-haspopup="listbox"></button>
+      <div class="langmenu" id="langMenu"></div>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="stars" id="stars"></div>
+  <div class="skyflip" aria-hidden="true"><span class="miniplane">✈</span></div>
+  <div class="grid">
+    <div>
+      <span class="badge"><span class="pulse"></span><span data-i18n="hero_badge"></span></span>
+      <h1 data-i18n="hero_title"></h1>
+      <p data-i18n="hero_sub"></p>
+      <div class="cta">
+        <button type="button" class="btn btn-gold" data-go="booking" data-i18n="cta_book"></button>
+        <button type="button" class="btn btn-ghost" data-go="destinations" data-i18n="cta_dest"></button>
+      </div>
+      <div class="stats">
+        <div class="stat">🌍 <b><span class="cnt" data-count="36">0</span>+</b> <span data-i18n="st1_l"></span></div>
+        <div class="stat">✈️ <b><span class="cnt" data-count="4">0</span></b> <span data-i18n="st2_l"></span></div>
+        <div class="stat">🎧 <b><span class="cnt" data-count="24">0</span>/7</b> <span data-i18n="st3_l"></span></div>
+      </div>
+    </div>
+    <div class="scene">
+      <div class="cloud" style="width:220px;height:70px;top:12%;animation-duration:17s"></div>
+      <div class="cloud" style="width:160px;height:55px;top:66%;animation-duration:23s;animation-delay:-8s"></div>
+      <div class="cloud" style="width:120px;height:45px;top:38%;animation-duration:13s;animation-delay:-4s"></div>
+      <div class="plane-wrap">
+        <div class="plane-flip">
+          <div class="trails" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="plane-float">
+            <svg class="plane-svg" viewBox="0 0 660 320" role="img" aria-label="Luxury jet">
+              <defs>
+                <linearGradient id="pFuse" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e9edf4"/><stop offset="1" stop-color="#aeb9ca"/></linearGradient>
+                <linearGradient id="pGold" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8a651c"/><stop offset=".45" stop-color="#e8c766"/><stop offset="1" stop-color="#b8860b"/></linearGradient>
+                <linearGradient id="pWing" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset="1" stop-color="#97a3b6"/></linearGradient>
+                <linearGradient id="pFin" x1="0" x2="1" y1="1" y2="0"><stop offset="0" stop-color="#f2f4f9"/><stop offset="1" stop-color="#c3cbd9"/></linearGradient>
+                <linearGradient id="pEng" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#dfe4ec"/><stop offset="1" stop-color="#8b96a8"/></linearGradient>
+              </defs>
+              <ellipse cx="340" cy="175" rx="300" ry="95" fill="rgba(212,175,55,.07)"/>
+              <path d="M150 168 L74 214 L122 216 L188 176 Z" fill="url(#pWing)" stroke="#8d99ac" stroke-width="1"/>
+              <path d="M118 138 L66 48 L104 48 L178 130 Z" fill="url(#pFin)" stroke="#9aa5b6" stroke-width="1"/>
+              <path d="M84 78 L104 48 L120 66 L98 96 Z" fill="url(#pGold)" opacity=".9"/>
+              <circle class="beacon" cx="85" cy="46" r="4" fill="#ff5a5a"/>
+              <path d="M96 158 C150 132 240 122 340 121 L470 122 C546 126 606 140 636 158 C606 178 546 190 470 192 L340 193 C240 192 150 184 96 158 Z" fill="url(#pFuse)" stroke="#96a1b3" stroke-width="1.2"/>
+              <path d="M160 140 C240 128 380 124 500 128" stroke="rgba(255,255,255,.85)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+              <path d="M104 164 C220 186 430 192 626 160" stroke="url(#pGold)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <path d="M560 138 C588 143 610 150 626 157 L598 158 C584 151 570 146 554 143 Z" fill="#152135"/>
+              <g fill="#182741" stroke="rgba(212,175,55,.5)" stroke-width="1">
+                <circle cx="262" cy="150" r="5.5"/><circle cx="296" cy="149" r="5.5"/><circle cx="330" cy="148" r="5.5"/><circle cx="364" cy="148" r="5.5"/><circle cx="398" cy="148" r="5.5"/><circle cx="432" cy="148" r="5.5"/><circle cx="466" cy="149" r="5.5"/>
+              </g>
+              <rect x="510" y="136" width="16" height="34" rx="8" fill="none" stroke="#8d99ac" stroke-width="1.5"/>
+              <ellipse cx="196" cy="192" rx="52" ry="17" fill="url(#pEng)" stroke="#8592a5" stroke-width="1"/>
+              <ellipse cx="242" cy="192" rx="9" ry="13" fill="#0e1626"/>
+              <path d="M150 186 L142 191 L150 197 Z" fill="#c9a437"/>
+              <path d="M336 176 L168 274 L232 278 L408 190 Z" fill="url(#pWing)" stroke="#8d99ac" stroke-width="1"/>
+              <path d="M168 274 L150 293 L180 285 L196 277 Z" fill="url(#pGold)"/>
+              <circle class="beacon g" cx="176" cy="279" r="4" fill="#4ade80"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="scrolldown" href="#services" data-go="services" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
+</div>
+
+<div class="marquee"><div class="mtrack" id="mtrack"></div></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="shead reveal">
+    <div class="orn">✦</div>
+    <h2 data-i18n="svc_title"></h2><p data-i18n="svc_sub"></p>
+  </div>
+  <div class="sgrid reveal">
+    <div class="scard"><span class="num">01</span><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/><path d="M22 9v5"/></svg></div><h3 data-i18n="s1_t"></h3><p data-i18n="s1_d"></p></div>
+    <div class="scard"><span class="num">02</span><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/></svg></div><h3 data-i18n="s2_t"></h3><p data-i18n="s2_d"></p></div>
+    <div class="scard"><span class="num">03</span><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 data-i18n="s3_t"></h3><p data-i18n="s3_d"></p></div>
+    <div class="scard"><span class="num">04</span><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5z"/></svg></div><h3 data-i18n="s4_t"></h3><p data-i18n="s4_d"></p></div>
+    <div class="scard"><span class="num">05</span><div class="sicon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M9 8h6M9 12h6M9 16h3"/><circle cx="15.5" cy="16" r="1.5"/></svg></div><h3 data-i18n="s5_t"></h3><p data-i18n="s5_d"></p></div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="shead reveal"><div class="orn">✦</div><h2 data-i18n="feat_title"></h2><p data-i18n="feat_sub"></p></div>
+  <div class="feat reveal" id="featGrid"></div>
+  <div class="shead reveal"><div class="orn">✦</div><h2 data-i18n="eur_title"></h2><p data-i18n="eur_sub"></p></div>
+  <div class="chips reveal" id="chipsRow">
+    <button type="button" class="chip on" data-f="all" data-i18n="chip_all"></button>
+    <button type="button" class="chip" data-f="eu" data-i18n="badge_eu"></button>
+    <button type="button" class="chip" data-f="sc" data-i18n="badge_schengen"></button>
+  </div>
+  <div class="searchwrap reveal">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="searchInp" type="text" autocomplete="off" spellcheck="false" data-i18n-ph="search_ph">
+  </div>
+  <div class="egrid reveal" id="eurGrid"></div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="shead reveal"><div class="orn">✦</div><h2 data-i18n="book_title"></h2><p data-i18n="book_sub"></p></div>
+  <div class="steps reveal">
+    <div class="step" id="st1"><b>1</b><span data-i18n="step1"></span></div>
+    <div class="step" id="st2"><b>2</b><span data-i18n="step2"></span></div>
+    <div class="step" id="st3"><b>3</b><span data-i18n="step3"></span></div>
+  </div>
+  <div class="bwrap reveal">
+    <form class="formcard" id="bookForm" novalidate>
+      <div class="frow">
+        <div class="fg"><label for="fName" data-i18n="f_name"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-5.5 8-5.5s6.5 1.5 8 5.5"/></svg><input id="fName" type="text" autocomplete="name" spellcheck="false"></div><small class="ferr"></small></div>
+        <div class="fg"><label for="fCountry" data-i18n="f_country"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><input id="fCountry" type="text" spellcheck="false"></div><small class="ferr"></small></div>
+        <div class="fg"><label for="fWa" data-i18n="f_wa"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input id="fWa" type="tel" inputmode="tel" class="ltr" placeholder="+964 7xx xxx xxxx"></div><small class="ferr"></small></div>
+        <div class="fg"><label for="fTg" data-i18n="f_tg"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 2 10.5l7 2.5 2.5 7z"/><path d="M22 3 9 13"/></svg><input id="fTg" type="text" class="ltr" placeholder="@username" spellcheck="false"></div><small class="ferr"></small></div>
+        <div class="fg"><label for="fMail" data-i18n="f_mail"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="fMail" type="email" inputmode="email" class="ltr" placeholder="email@example.com" spellcheck="false"></div><small class="ferr"></small></div>
+        <div class="fg"><label for="fAge" data-i18n="f_age"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><input id="fAge" type="number" inputmode="numeric" min="14" max="75" placeholder="25"></div><small class="ferr"></small></div>
+      </div>
+      <div class="fg" style="margin-top:6px"><label for="fDest" data-i18n="f_dest"></label><div class="iwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3 2 10.5l7 2.5 2.5 7z"/><path d="M22 3 9 13"/></svg><select id="fDest"></select></div><small class="ferr"></small></div>
+      <button type="submit" class="btn btn-gold w100" id="submitBtn" data-i18n="submit"></button>
+    </form>
+    <aside class="sumcard">
+      <h3 data-i18n="summary"></h3>
+      <div class="sumrow"><span class="k" data-i18n="dest_lbl"></span><span class="v" id="sumDest">—</span></div>
+      <div class="sumrow"><span class="k" data-i18n="price_lbl"></span><span class="v sumprice" id="sumPrice">—</span></div>
+      <div class="sumrow"><span class="k" data-i18n="includes"></span></div>
+      <ul class="inc">
+        <li data-i18n="s1_t"></li><li data-i18n="s2_t"></li><li data-i18n="s3_t"></li><li data-i18n="s4_t"></li><li data-i18n="s5_t"></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section id="payment">
+  <div class="shead reveal"><div class="orn">✦</div><h2 data-i18n="pay_title"></h2><p data-i18n="pay_sub"></p></div>
+  <div class="pgrid reveal">
+    <div class="pcard">
+      <h3>💎 <span data-i18n="usdt_t"></span></h3>
+      <p class="sub" data-i18n="choose_net"></p>
+      <div class="nets" id="nets"></div>
+      <div class="addrbox"><code id="addrBox"></code><button type="button" class="copybtn" id="copyAddr" data-i18n="copy"></button></div>
+      <div class="qrrow">
+        <div class="qrbox" id="qrBox"></div>
+        <div class="qrmeta">
+          <span><b data-i18n="choose_net"></b> : <span id="netName"></span></span>
+          <span data-i18n="scan"></span>
+          <span><b data-i18n="amount_t"></b> : <span class="amt" id="usdtAmount">25$</span></span>
+        </div>
+      </div>
+      <div class="warn" data-i18n="net_warn"></div>
+    </div>
+    <div class="pcard">
+      <h3>🏦 <span data-i18n="local_t"></span></h3>
+      <p class="sub" data-i18n="local_sub"></p>
+      <div class="lgrid" id="localGrid"></div>
+      <div class="rcbox" id="rcbox">
+        <label for="receiptInput"><span class="upic">🧾</span><span data-i18n="up_receipt"></span></label>
+        <input type="file" id="receiptInput" accept="image/*" hidden>
+        <img id="receiptPrev" alt="receipt">
+      </div>
+      <p class="sub" style="margin-top:12px" data-i18n="receipt_note"></p>
+      <button type="button" class="btn btn-gold w100" id="sendReceipt" data-i18n="paid_btn"></button>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card reveal">
+    <div class="tgic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.9 11.7c-.9.35-.86 1.63.06 1.93l4.7 1.53 1.8 5.6c.28.87 1.38 1.06 1.94.34l2.6-3.3 4.9 3.6c.8.6 1.95.16 2.16-.82l3-14.5c.22-1.05-.8-1.93-1.86-1.53z"/></svg></div>
+    <h2 style="color:var(--gold2);margin-bottom:8px" data-i18n="contact_t"></h2>
+    <p style="color:var(--mut);margin-bottom:22px;line-height:1.9" data-i18n="contact_sub"></p>
+    <a class="btn btn-gold" href="https://t.me/mran7tra" target="_blank" rel="noopener" data-i18n="open_tg"></a>
+    <p class="ltr" style="margin-top:14px;color:var(--mut);font-size:.85rem">@mran7tra</p>
+  </div>
+</section>
+
+<footer>
+  <svg class="logoimg" viewBox="0 0 100 100"><use href="#logoSym" xlink:href="#logoSym"/></svg>
+  <div class="wm">MR.AN7<small>TRAVEL</small></div>
+  <div class="flinks">
+    <a href="#home" data-go="home" data-i18n="nav_home"></a><a href="#services" data-go="services" data-i18n="nav_services"></a><a href="#destinations" data-go="destinations" data-i18n="nav_dest"></a><a href="#booking" data-go="booking" data-i18n="nav_book"></a><a href="#payment" data-go="payment" data-i18n="nav_pay"></a>
+  </div>
+  <p>© 2026 MR.AN7 TRAVEL — <span data-i18n="footer_r"></span></p>
+</footer>
+
+<a class="fab" href="https://t.me/mran7tra" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.5 2.9 11.7c-.9.35-.86 1.63.06 1.93l4.7 1.53 1.8 5.6c.28.87 1.38 1.06 1.94.34l2.6-3.3 4.9 3.6c.8.6 1.95.16 2.16-.82l3-14.5c.22-1.05-.8-1.93-1.86-1.53z"/></svg></a>
+
+<nav class="bnav">
+  <a href="#home" data-go="home" data-sec="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg><span data-i18n="nav_home"></span></a>
+  <a href="#destinations" data-go="destinations" data-sec="destinations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span data-i18n="nav_dest"></span></a>
+  <a href="#booking" data-go="booking" data-sec="booking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M14 6v12" stroke-dasharray="2 3"/></svg><span data-i18n="nav_book"></span></a>
+  <a href="#payment" data-go="payment" data-sec="payment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 10h19"/></svg><span data-i18n="nav_pay"></span></a>
+  <a href="#contact" data-go="contact" data-sec="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-8 8H4l1.5-3A8 8 0 1 1 21 12z"/></svg><span data-i18n="nav_contact"></span></a>
+</nav>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modalBody" role="dialog" aria-modal="true"></div>
+</div>
+<div class="toast" id="toastEl" role="status"></div>
+
+<script>
+/* ================= FLAGS (generated from country codes — always correct) ================= */
+var flagOf=(function(){
+  if(String.fromCodePoint){
+    return function(cc){
+      var u=String(cc).toUpperCase();
+      if(u.length!==2)return '🏳';
+      return String.fromCodePoint(u.charCodeAt(0)+0x1F1A5,u.charCodeAt(1)+0x1F1A5);
+    };
+  }
+  return function(cc){return String(cc).toUpperCase();};
+})();
+
+/* ================= DATA ================= */
+var TG='https://t.me/mran7tra';
+function C(id,price,sp,nm,cp,eu,sc){return{id:id,flag:flagOf(id),price:price,sp:sp,nm:nm,cp:cp,eu:eu,sc:sc};}
+var COUNTRIES=[
+C('ca',30,1,{ar:'كندا',en:'Canada',ku:'کەنەدا',ru:'Канада'},{ar:'أوتاوا',en:'Ottawa',ku:'ئۆتاوا',ru:'Оттава'},0,0),
+C('us',30,1,{ar:'أمريكا',en:'United States',ku:'ئەمریکا',ru:'США'},{ar:'واشنطن',en:'Washington',ku:'واشنطن',ru:'Вашингтон'},0,0),
+C('gb',30,1,{ar:'بريطانيا',en:'United Kingdom',ku:'بەریتانیا',ru:'Великобритания'},{ar:'لندن',en:'London',ku:'لەندەن',ru:'Лондон'},0,0),
+C('au',30,1,{ar:'أستراليا',en:'Australia',ku:'ئوسترالیا',ru:'Австралия'},{ar:'كانبيرا',en:'Canberra',ku:'کانبێرا',ru:'Канберرا'},0,0),
+C('de',25,0,{ar:'ألمانيا',en:'Germany',ku:'ئەڵمانیا',ru:'Германия'},{ar:'برلين',en:'Berlin',ku:'بەرلین',ru:'Берлин'},1,1),
+C('fr',25,0,{ar:'فرنسا',en:'France',ku:'فەڕەنسا',ru:'Франция'},{ar:'باريس',en:'Paris',ku:'پاریس',ru:'Париж'},1,1),
+C('it',25,0,{ar:'إيطاليا',en:'Italy',ku:'ئیتالیا',ru:'Италия'},{ar:'روما',en:'Rome',ku:'ڕۆما',ru:'Рим'},1,1),
+C('es',25,0,{ar:'إسبانيا',en:'Spain',ku:'ئیسپانیا',ru:'Испания'},{ar:'مدريد',en:'Madrid',ku:'مادرید',ru:'Мадрид'},1,1),
+C('nl',25,0,{ar:'هولندا',en:'Netherlands',ku:'هۆڵەندا',ru:'Нидерланды'},{ar:'أمستردام',en:'Amsterdam',ku:'ئەمستەردام',ru:'Амстердам'},1,1),
+C('be',25,0,{ar:'بلجيكا',en:'Belgium',ku:'بەلجیکا',ru:'Бельгия'},{ar:'بروكسل',en:'Brussels',ku:'بروکسێل',ru:'Брюссель'},1,1),
+C('ch',25,0,{ar:'سويسرا',en:'Switzerland',ku:'سویسرا',ru:'Швейцария'},{ar:'برن',en:'Bern',ku:'بێرن',ru:'Берн'},0,1),
+C('at',25,0,{ar:'النمسا',en:'Austria',ku:'نەمسا',ru:'Австрия'},{ar:'فيينا',en:'Vienna',ku:'ڤییەنا',ru:'Вена'},1,1),
+C('se',25,0,{ar:'السويد',en:'Sweden',ku:'سوید',ru:'Швеция'},{ar:'ستوكهولم',en:'Stockholm',ku:'ستۆکهۆڵم',ru:'Стокгольм'},1,1),
+C('no',25,0,{ar:'النرويج',en:'Norway',ku:'نەرویج',ru:'Норвегия'},{ar:'أوسلو',en:'Oslo',ku:'ئۆسلۆ',ru:'Осло'},0,1),
+C('dk',25,0,{ar:'الدنمارك',en:'Denmark',ku:'دانیمارک',ru:'Дания'},{ar:'كوبنهاغن',en:'Copenhagen',ku:'کۆپنهاگن',ru:'Копенгаген'},1,1),
+C('fi',25,0,{ar:'فنلندا',en:'Finland',ku:'فینلەندا',ru:'Финляндия'},{ar:'هلسنكي',en:'Helsinki',ku:'هێلسینکی',ru:'Хельсинки'},1,1),
+C('pl',25,0,{ar:'بولندا',en:'Poland',ku:'پۆڵەندا',ru:'Польша'},{ar:'وارسو',en:'Warsaw',ku:'ڤارشاوا',ru:'Варшава'},1,1),
+C('cz',25,0,{ar:'التشيك',en:'Czechia',ku:'چیکیا',ru:'Чехия'},{ar:'براغ',en:'Prague',ku:'پراگ',ru:'Прага'},1,1),
+C('hu',25,0,{ar:'المجر',en:'Hungary',ku:'مەجەرستان',ru:'Венгрия'},{ar:'بودابست',en:'Budapest',ku:'بوداپێست',ru:'Будапешт'},1,1),
+C('pt',25,0,{ar:'البرتغال',en:'Portugal',ku:'پورتوگال',ru:'Португалия'},{ar:'لشبونة',en:'Lisbon',ku:'لیسبۆن',ru:'Лиссабон'},1,1),
+C('gr',25,0,{ar:'اليونان',en:'Greece',ku:'یۆنان',ru:'Греция'},{ar:'أثينا',en:'Athens',ku:'ئەسینا',ru:'Афины'},1,1),
+C('ie',25,0,{ar:'أيرلندا',en:'Ireland',ku:'ئیرلەندا',ru:'Ирландия'},{ar:'دبلن',en:'Dublin',ku:'دوبلین',ru:'Дублин'},1,0),
+C('ro',25,0,{ar:'رومانيا',en:'Romania',ku:'ڕۆمانیا',ru:'Румыния'},{ar:'بوخارست',en:'Bucharest',ku:'بوخارێست',ru:'Бухарест'},1,1),
+C('bg',25,0,{ar:'بلغاريا',en:'Bulgaria',ku:'بولگاریا',ru:'Болгария'},{ar:'صوفيا',en:'Sofia',ku:'سۆفیا',ru:'София'},1,1),
+C('hr',25,0,{ar:'كرواتيا',en:'Croatia',ku:'کرواتیا',ru:'Хорватия'},{ar:'زغرب',en:'Zagreb',ku:'زاگرێب',ru:'Загреб'},1,1),
+C('sk',25,0,{ar:'سلوفاكيا',en:'Slovakia',ku:'سلۆڤاکیا',ru:'Словакия'},{ar:'براتيسلافا',en:'Bratislava',ku:'براتیسلاڤا',ru:'Братислава'},1,1),
+C('si',25,0,{ar:'سلوفينيا',en:'Slovenia',ku:'سلۆڤینیا',ru:'Словения'},{ar:'ليوبليانا',en:'Ljubljana',ku:'لیوبلیانا',ru:'Любляна'},1,1),
+C('ee',25,0,{ar:'إستونيا',en:'Estonia',ku:'ئیستۆنیا',ru:'Эстония'},{ar:'تالين',en:'Tallinn',ku:'تالین',ru:'Таллин'},1,1),
+C('lv',25,0,{ar:'لاتفيا',en:'Latvia',ku:'لاتڤیا',ru:'Латвия'},{ar:'ريغا',en:'Riga',ku:'ڕیگا',ru:'Рига'},1,1),
+C('lt',25,0,{ar:'ليتوانيا',en:'Lithuania',ku:'لیتوانیا',ru:'Литва'},{ar:'فيلنيوس',en:'Vilnius',ku:'ڤیلنیوس',ru:'Вильнюс'},1,1),
+C('lu',25,0,{ar:'لوكسمبورغ',en:'Luxembourg',ku:'لوکسەمبورگ',ru:'Люксембург'},{ar:'لوكسمبورغ',en:'Luxembourg',ku:'لوکسەمبورگ',ru:'Люксембург'},1,1),
+C('mt',25,0,{ar:'مالطا',en:'Malta',ku:'ماڵتا',ru:'Мальта'},{ar:'فاليتا',en:'Valletta',ku:'ڤالێتا',ru:'Валлетта'},1,1),
+C('is',25,0,{ar:'أيسلندا',en:'Iceland',ku:'ئایسلەندا',ru:'Исландия'},{ar:'ريكيافيك',en:'Reykjavik',ku:'ڕێکیاڤیک',ru:'Рейкьявик'},0,1),
+C('ua',25,0,{ar:'أوكرانيا',en:'Ukraine',ku:'ئوکراینا',ru:'Украина'},{ar:'كييف',en:'Kyiv',ku:'کیێڤ',ru:'Киев'},0,0),
+C('rs',25,0,{ar:'صربيا',en:'Serbia',ku:'سڕبیا',ru:'Сербия'},{ar:'بلغراد',en:'Belgrade',ku:'بێلگراد',ru:'Белград'},0,0),
+C('al',25,0,{ar:'ألبانيا',en:'Albania',ku:'ئەلبانیا',ru:'Албания'},{ar:'تيرانا',en:'Tirana',ku:'تیرانا',ru:'Тирана'},0,0),
+C('mk',25,0,{ar:'مقدونيا الشمالية',en:'N. Macedonia',ku:'مەقدۆنیا',ru:'С. Македония'},{ar:'سكوبيه',en:'Skopje',ku:'سکۆپیە',ru:'Скопье'},0,0),
+C('me',25,0,{ar:'الجبل الأسود',en:'Montenegro',ku:'مۆنتینیگرۆ',ru:'Черногория'},{ar:'بودغوريكا',en:'Podgorica',ku:'پۆدگۆریца',ru:'Подгорица'},0,0),
+C('md',25,0,{ar:'مولدوفا',en:'Moldova',ku:'مۆلدۆڤا',ru:'Молдова'},{ar:'كيشيناو',en:'Chișinău',ku:'کیشیناو',ru:'Кишинёв'},0,0),
+C('cy',25,0,{ar:'قبرص',en:'Cyprus',ku:'قوبرس',ru:'Кипр'},{ar:'نيقوسيا',en:'Nicosia',ku:'نیکۆسیа',ru:'Никосия'},1,0)
+];
+var NETWORKS=[
+{id:'bep20',name:'USDT BEP20',chain:'BNB Smart Chain',addr:'0xDa6Ea89c942b6F9c0612DEfe6f1FdB013cFb2c68',color:'#F0B90B'},
+{id:'trc20',name:'USDT TRC20',chain:'TRON',addr:'TP3iucGdfK7uZ3kjfbtNgMTHxaD79Gk7k6',color:'#EB0029'},
+{id:'erc20',name:'USDT ERC20',chain:'Ethereum',addr:'0xDa6Ea89c942b6F9c0612DEfe6f1FdB013cFb2c68',color:'#627EEA'},
+{id:'pol',name:'USDT POL',chain:'Polygon',addr:'0xDa6Ea89c942b6F9c0612DEfe6f1FdB013cFb2c68',color:'#8247E5'},
+{id:'sol',name:'USDT SOL',chain:'Solana',addr:'EEyfafitby7irGpn2qrGtjiYDqQgfnWR2Sdoex13yYgy',color:'#14F195'}
+];
+var LOCALS=[
+{id:'zain',nm:{ar:'زين كاش',en:'Zain Cash',ku:'زەین کاش',ru:'Zain Cash'},color:'#7B2D8B',ic:'ZC'},
+{id:'ski',nm:{ar:'سوبر كي',en:'Super Ki',ku:'سوپەر کی',ru:'Super Ki'},color:'#E5322D',ic:'SK'},
+{id:'raf',nm:{ar:'ماستر الرافدين',en:'Master Rafidain',ku:'ماستەر ڕافیدەین',ru:'Master Rafidain'},color:'#1B4F9C',ic:'MR'},
+{id:'fib',nm:{ar:'FIB العراق الأول',en:'FIB',ku:'FIB',ru:'FIB'},color:'#0072CE',ic:'FIB'},
+{id:'fast',nm:{ar:'فاست بي',en:'Fast Pay',ku:'فاست پەی',ru:'Fast Pay'},color:'#F7941E',ic:'FP'},
+{id:'asia',nm:{ar:'اسيا بي',en:'Asia Pay',ku:'ئاسیا پەی',ru:'Asia Pay'},color:'#00A651',ic:'AP'}
+];
+var LANGS=[{id:'ar',f:flagOf('iq'),n:'العربية'},{id:'en',f:flagOf('gb'),n:'English'},{id:'ku',f:'🌞',n:'کوردی'},{id:'ru',f:flagOf('ru'),n:'Русский'}];
+
+/* ================= I18N ================= */
+var T={
+ar:{brand_tag:'السفر الملكي الفاخر',nav_home:'الرئيسية',nav_services:'الخدمات',nav_dest:'الوجهات',nav_book:'الحجز',nav_pay:'الدفع',nav_contact:'تواصل',
+hero_badge:'وكالة السفر الفاخرة رقم 1',hero_title:'بوابتك الذهبية إلى أوروبا والعالم',hero_sub:'حجز مقعد + دراسة كاملة لملفك + ترتيب الأوراق القانونية + عقد عمل قانوني مضمون. نرافقك خطوة بخطوة حتى القبول.',cta_book:'احجز مقعدك الآن',cta_dest:'استكشف الوجهات',st1_l:'وجهة أوروبية',st2_l:'قارات',st3_l:'دعم متواصل',
+svc_title:'خدماتنا الذهبية',svc_sub:'ماذا يشمل حجز المقعد؟',s1_t:'دراسة كاملة لحالتك',s1_d:'حجز موعد دراسة شاملة لملفك وتقييم فرص قبولك',s2_t:'ترتيب الأوراق القانونية',s2_d:'نساعدك في تجهيز وترتيب جميع الوثائق القانونية بشكل صحيح',s3_t:'معالجة الأخطاء',s3_d:'نصحح أي أخطاء في ملفك لضمان قبولك',s4_t:'مساعدة بكل التفاصيل',s4_d:'نرافقك في كل التفاصيل الصغيرة والكبيرة في رحلتك',s5_t:'عقد عمل مضمون',s5_d:'نستحصل لك عقد عمل قانوني ومضمون في بلد الوجهة',
+feat_title:'الوجهات المميزة — 30$',feat_sub:'حجز المقعد 30$ — ملف كامل ومتابعة خاصة',eur_title:'جميع الدول الأوروبية — 25$',eur_sub:'حجز المقعد 25$ فقط — نفس الخدمات الذهبية لكل الدول',chip_all:'الكل',search_ph:'ابحث عن دولة...',no_result:'لا توجد نتائج',
+badge_eu:'الاتحاد الأوروبي',badge_schengen:'شنغن',capital:'العاصمة',price_seat:'سعر حجز المقعد',view_file:'عرض الملف',book_now:'احجز الآن',
+book_title:'نموذج الحجز',book_sub:'املأ البيانات التالية وسنتواصل معك عبر تلغرام',step1:'البيانات',step2:'الدفع',step3:'الإيصال',f_name:'الاسم الكامل',f_country:'بلد الإقامة',f_wa:'رقم الواتساب',f_tg:'معرف التلغرام',f_mail:'البريد الإلكتروني',f_age:'العمر',f_dest:'أي بلد تريد حجز المقعد؟',f_select:'اختر الدولة...',summary:'ملخص الحجز',includes:'يشمل الحجز',submit:'إرسال الحجز عبر تلغرام ✈',req:'هذا الحقل مطلوب',invalid_mail:'إيميل غير صالح',copied:'تم النسخ ✓',msg_copied:'تم نسخ تفاصيل الحجز — الصقها في محادثة تلغرام وأرسلها',booked_toast:'تم تجهيز حجزك بنجاح ✈',new_book:'حجز جديد',dest_lbl:'الوجهة',price_lbl:'السعر',
+pay_title:'طرق الدفع المتطورة',pay_sub:'ادفع رسم الحجز ثم أرسل الإيصال إلى تلغرام الشركة مباشرة',usdt_t:'الدفع العالمي USDT',choose_net:'اختر الشبكة',addr:'العنوان',copy:'نسخ',scan:'امسح الباركود للتحويل',net_warn:'⚠️ أرسل فقط عبر الشبكة المحددة — الإرسال عبر شبكة خاطئة يفقدك الأموال',amount_t:'المبلغ المطلوب',local_t:'الدفع المحلي',local_sub:'اضغط على الطريقة وسيحوّلك إلى تلغرام الشركة للمساعدة بالدفع',paid_btn:'إرسال الإيصال إلى تلغرام',up_receipt:'ارفع صورة الإيصال (سكرين شوت)',receipt_note:'بعد التحويل ارفع الإيصال هنا ثم اضغط الإرسال — يصل مباشرة إلى الشركة',attach_note:'أرفق صورة الإيصال في محادثة تلغرام مع الرسالة المنسوخة',receipt_added:'تم رفع الإيصال ✓',upload_first:'ارفع صورة الإيصال أولاً',choose_dest_first:'اختر وجهة الحجز أولاً',local_redirect:'جارٍ تحويلك إلى تلغرام الشركة للمساعدة بالدفع...',pay_notice:'إشعار دفع',network_lbl:'الشبكة',receipt_attached:'📎 الإيصال مرفق في الرسالة التالية',
+contact_t:'تواصل مع الشركة',contact_sub:'فريقنا جاهز للرد على جميع استفساراتك على مدار الساعة',open_tg:'فتح تلغرام الشركة',footer_r:'جميع الحقوق محفوظة',included_in:'يشمل الحجز'}
+,en:{brand_tag:'Luxury Royal Travel',nav_home:'Home',nav_services:'Services',nav_dest:'Destinations',nav_book:'Booking',nav_pay:'Payment',nav_contact:'Contact',
+hero_badge:'Premier Luxury Travel Agency',hero_title:'Your Golden Gateway to Europe & the World',hero_sub:'Seat reservation + full case study + legal paperwork + guaranteed legal work contract. We walk with you step by step until acceptance.',cta_book:'Book Your Seat Now',cta_dest:'Explore Destinations',st1_l:'European destinations',st2_l:'Continents',st3_l:'Full support',
+svc_title:'Our Golden Services',svc_sub:'What does the seat booking include?',s1_t:'Full Case Study',s1_d:'A complete study session for your file and evaluation of your chances',s2_t:'Legal Paperwork Assistance',s2_d:'We help you prepare and organize all legal documents correctly',s3_t:'Error Correction',s3_d:'We fix any mistakes in your file to guarantee your acceptance',s4_t:'Help With Every Detail',s4_d:'We accompany you through every small and big detail of your journey',s5_t:'Guaranteed Work Contract',s5_d:'We secure a legal, guaranteed work contract for you in your destination',
+feat_title:'Featured Destinations — 30$',feat_sub:'Seat reservation 30$ — full file & personal follow-up',eur_title:'All European Countries — 25$',eur_sub:'Seat reservation only 25$ — the same golden service for every country',chip_all:'All',search_ph:'Search country...',no_result:'No results found',
+badge_eu:'European Union',badge_schengen:'Schengen',capital:'Capital',price_seat:'Seat Reservation Price',view_file:'View File',book_now:'Book Now',
+book_title:'Booking Form',book_sub:'Fill in your details and we will contact you on Telegram',step1:'Details',step2:'Payment',step3:'Receipt',f_name:'Full Name',f_country:'Country of Residence',f_wa:'WhatsApp Number',f_tg:'Telegram ID',f_mail:'Email',f_age:'Age',f_dest:'Which country do you want to book?',f_select:'Select country...',summary:'Booking Summary',includes:'Booking includes',submit:'Send Booking via Telegram ✈',req:'This field is required',invalid_mail:'Invalid email',copied:'Copied ✓',msg_copied:'Booking details copied — paste them in the Telegram chat and send',booked_toast:'Your booking is ready ✈',new_book:'New Booking',dest_lbl:'Destination',price_lbl:'Price',
+pay_title:'Advanced Payment Methods',pay_sub:'Pay the booking fee then send the receipt straight to the company Telegram',usdt_t:'Global Payment USDT',choose_net:'Choose Network',addr:'Address',copy:'Copy',scan:'Scan QR code to transfer',net_warn:'⚠️ Send only via the selected network — a wrong network means lost funds',amount_t:'Amount Due',local_t:'Local Payment',local_sub:'Tap a method and you will be redirected to the company Telegram for help',paid_btn:'Send Receipt to Telegram',up_receipt:'Upload receipt image (screenshot)',receipt_note:'After transferring, upload the receipt and press send — it goes straight to the company',attach_note:'Attach the receipt image in the Telegram chat with the copied message',receipt_added:'Receipt uploaded ✓',upload_first:'Please upload the receipt image first',choose_dest_first:'Please choose your destination first',local_redirect:'Redirecting you to the company Telegram for payment help...',pay_notice:'Payment Notice',network_lbl:'Network',receipt_attached:'📎 Receipt attached in the next message',
+contact_t:'Contact the Company',contact_sub:'Our team is available around the clock',open_tg:'Open Company Telegram',footer_r:'All rights reserved',included_in:'Booking includes'}
+,ku:{brand_tag:'گەشتی شاهانەی لوکس',nav_home:'سەرەکی',nav_services:'خزمەتگوزاری',nav_dest:'وڵاتەکان',nav_book:'حیجز',nav_pay:'پارەدان',nav_contact:'پەیوەندی',
+hero_badge:'باشترین ئاژانسی گەشتی لوکس',hero_title:'دەروازەی زێڕینت بۆ ئەوروپا و جیهان',hero_sub:'حیجزی کورسی + خوێندنی تەواوی فایلەکەت + ڕێکخستنی بەڵگەنامە یاساییەکان + گرێبەستی کاری یاسایی مسۆگەر. هەنگاو بە هەنگاو لەگەڵتین تا قبوڵبوونت.',cta_book:'ئێستا کورسییەکەت حیجز بکە',cta_dest:'وڵاتەکان ببینە',st1_l:'وڵاتی ئەوروپی',st2_l:'کیشوەر',st3_l:'پشتگیری تەواو',
+svc_title:'خزمەتگوزارییە زێڕینەکانمان',svc_sub:'حیجزی کورسی چی لەخۆدەگرێت؟',s1_t:'خوێندنی تەواوی دۆخەکەت',s1_d:'حیجزی کاتی خوێندنی تەواو بۆ فایلەکەت و هەڵسەنگاندنی هەلەکانت',s2_t:'ڕێکخستنی بەڵگەنامە یاساییەکان',s2_d:'یارمەتیت دەدەین هەموو بەڵگەنامە یاساییەکان بە دروستی ئامادە بکەیت',s3_t:'چارەسەرکردنی هەڵەکان',s3_d:'هەر هەڵەیەک لە فایلەکەت چارەسەر دەکەین بۆ مسۆگەرکردنی قبوڵبوونت',s4_t:'یارمەتی لە هەموو وردەکارییەکان',s4_d:'لە هەموو وردەکاری بچووک و گەورەکانی گەشتەکەت لەگەڵتین',s5_t:'گرێبەستی کاری مسۆگەر',s5_d:'گرێبەستی کاری یاسایی و مسۆگەرت بۆ بەدەست دەهێنین لە وڵاتی مەبەست',
+feat_title:'وڵاتە تایبەتەکان — 30$',feat_sub:'حیجزی کورسی 30$ — فایلی تەواو و شوێنکەوتنی تایبەت',eur_title:'هەموو وڵاتانی ئەوروپا — 25$',eur_sub:'حیجزی کورسی تەنها 25$ — هەمان خزمەتگوزاری زێڕین بۆ هەموو وڵاتان',chip_all:'هەموو',search_ph:'گەڕان بۆ وڵات...',no_result:'هیچ ئەنجامێک نەدۆزرایەوە',
+badge_eu:'یەکێتی ئەوروپا',badge_schengen:'شنگن',capital:'پایتەخت',price_seat:'نرخی حیجزی کورسی',view_file:'بینینی فایل',book_now:'حیجز بکە',
+book_title:'فۆرمی حیجز',book_sub:'زانیارییەکان پڕ بکەوە و لە ڕێگەی تلگرامەوە پەیوەندیت پێوە دەکەین',step1:'زانیاری',step2:'پارەدان',step3:'وەسڵ',f_name:'ناوی تەواو',f_country:'وڵاتی نیشتەجێبوون',f_wa:'ژمارەی واتسئاپ',f_tg:'ئایدی تلگرام',f_mail:'ئیمەیڵ',f_age:'تەمەن',f_dest:'بۆ کام وڵات دەتەوێت کورسی حیجز بکەیت؟',f_select:'وڵات هەڵبژێرە...',summary:'پوختەی حیجز',includes:'حیجزەکە لەخۆدەگرێت',submit:'حیجزەکە بنێرە بۆ تلگرام ✈',req:'ئەم خانەیە داواکراوە',invalid_mail:'ئیمەیڵ هەڵەیە',copied:'کۆپی کرا ✓',msg_copied:'وردەکاری حیجزەکە کۆپی کرا — لە تلگرام بیلکێنە و بینێرە',booked_toast:'حیجزەکەت بە سەرکەوتوویی ئامادە کرا ✈',new_book:'حیجزی نوێ',dest_lbl:'وڵاتی مەبەست',price_lbl:'نرخ',
+pay_title:'شێوازە پێشکەوتووەکانی پارەدان',pay_sub:'پارەی حیجز بدە و پاشان وەسڵەکە ڕاستەوخۆ بنێرە بۆ تلگرامی کۆمپانیا',usdt_t:'پارەدانی جیهانی USDT',choose_net:'تۆڕ هەڵبژێرە',addr:'ناونیشان',copy:'کۆپی',scan:'بارکۆد سکان بکە بۆ ناردن',net_warn:'⚠️ تەنها لە ڕێگەی تۆڕی دیاریکراوەوە بنێرە — ناردنی هەڵە پارەکە لەدەست دەدات',amount_t:'بڕی داواکراو',local_t:'پارەدانی ناوخۆیی',local_sub:'کرتە لە شێوازەکە بکە و دەچیتە تلگرامی کۆمپانیا بۆ یارمەتی پارەدان',paid_btn:'وەسڵەکە بنێرە بۆ تلگرام',up_receipt:'وێنەی وەسڵەکە بار بکە (سكرين شوت)',receipt_note:'دوای ناردنی پارە، وەسڵەکە بار بکە و کرتە بکە — ڕاستەوخۆ دەگاتە کۆمپانیا',attach_note:'وێنەی وەسڵەکە لە تلگرام لەگەڵ نامە کۆپیکراوەکە بیلکێنە',receipt_added:'وەسڵەکە بارکرا ✓',upload_first:'تکایە سەرەتا وێنەی وەسڵەکە بار بکە',choose_dest_first:'تکایە سەرەتا وڵاتی مەبەست هەڵبژێرە',local_redirect:'دەچیتە تلگرامی کۆمپانیا بۆ یارمەتی پارەدان...',pay_notice:'ئاگاداری پارەدان',network_lbl:'تۆڕ',receipt_attached:'📎 وەسڵەکە لە نامەی داهاتوودا هاوپێچە',
+contact_t:'پەیوەندی بە کۆمپانیا',contact_sub:'تیمەکەمان 24 کاتژمێر ئامادەیە بۆ وەڵامدانەوە',open_tg:'کردنەوەی تلگرامی کۆمپانیا',footer_r:'هەموو مافەکان پارێزراون',included_in:'حیجزەکە لەخۆدەگرێت'}
+,ru:{brand_tag:'Королевские люкс-путешествия',nav_home:'Главная',nav_services:'Услуги',nav_dest:'Направления',nav_book:'Бронь',nav_pay:'Оплата',nav_contact:'Контакты',
+hero_badge:'Люксовое турагентство №1',hero_title:'Ваш золотой путь в Европу и мир',hero_sub:'Бронирование места + полная подготовка дела + юридические документы + гарантированный легальный трудовой договор. Мы рядом на каждом шаге до принятия.',cta_book:'Забронировать место',cta_dest:'Смотреть направления',st1_l:'направлений Европы',st2_l:'континента',st3_l:'полная поддержка',
+svc_title:'Наши золотые услуги',svc_sub:'Что входит в бронирование места?',s1_t:'Полное изучение дела',s1_d:'Запись на полный разбор вашего дела и оценка шансов',s2_t:'Юридические документы',s2_d:'Поможем правильно подготовить и оформить все документы',s3_t:'Исправление ошибок',s3_d:'Исправим все ошибки в деле для гарантированного принятия',s4_t:'Помощь во всех деталях',s4_d:'Сопровождаем вас во всех деталях поездки',s5_t:'Гарантированный договор',s5_d:'Оформим легальный гарантированный трудовой договор в стране назначения',
+feat_title:'Особые направления — 30$',feat_sub:'Бронь места 30$ — полный пакет и личное сопровождение',eur_title:'Все страны Европы — 25$',eur_sub:'Бронь места всего 25$ — одинаковые золотые услуги для всех стран',chip_all:'Все',search_ph:'Поиск страны...',no_result:'Ничего не найдено',
+badge_eu:'Евросоюз',badge_schengen:'Шенген',capital:'Столица',price_seat:'Цена брони места',view_file:'Открыть досье',book_now:'Забронировать',
+book_title:'Форма бронирования',book_sub:'Заполните данные — мы свяжемся с вами в Telegram',step1:'Данные',step2:'Оплата',step3:'Чек',f_name:'Полное имя',f_country:'Страна проживания',f_wa:'Номер WhatsApp',f_tg:'Telegram ID',f_mail:'E-mail',f_age:'Возраст',f_dest:'В какую страну бронируете место?',f_select:'Выберите страну...',summary:'Итог брони',includes:'Бронь включает',submit:'Отправить бронь в Telegram ✈',req:'Обязательное поле',invalid_mail:'Неверный e-mail',copied:'Скопировано ✓',msg_copied:'Детали брони скопированы — вставьте их в чат Telegram и отправьте',booked_toast:'Ваша бронь готова ✈',new_book:'Новая бронь',dest_lbl:'Направление',price_lbl:'Цена',
+pay_title:'Современные способы оплаты',pay_sub:'Оплатите сбор и отправьте чек напрямую в Telegram компании',usdt_t:'Международная оплата USDT',choose_net:'Выберите сеть',addr:'Адрес',copy:'Копировать',scan:'Сканируйте QR для перевода',net_warn:'⚠️ Отправляйте только через указанную сеть — ошибка сети приведёт к потере средств',amount_t:'Сумма к оплате',local_t:'Локальная оплата',local_sub:'Нажмите на способ — откроется Telegram компании для помощи с оплатой',paid_btn:'Отправить чек в Telegram',up_receipt:'Загрузите фото чека (скриншот)',receipt_note:'После перевода загрузите чек и нажмите отправить — он сразу попадёт в компанию',attach_note:'Прикрепите фото чека в чате Telegram вместе со скопированным сообщением',receipt_added:'Чек загружен ✓',upload_first:'Сначала загрузите фото чека',choose_dest_first:'Сначала выберите направление',local_redirect:'Перенаправляем вас в Telegram компании для помощи с оплатой...',pay_notice:'Уведомление об оплате',network_lbl:'Сеть',receipt_attached:'📎 Чек прикреплён следующим сообщением',
+contact_t:'Связаться с компанией',contact_sub:'Наша команда отвечает круглосуточно',open_tg:'Открыть Telegram компании',footer_r:'Все права защищены',included_in:'Бронь включает'}
+};
+
+/* ================= STATE ================= */
+var savedLang=null;try{savedLang=localStorage.getItem('an7lang');}catch(e){}
+var state={lang:(savedLang&&T[savedLang])?savedLang:'ar',dest:null,price:0,booked:false,receipt:null,receiptSent:false,net:'trc20',modalId:null,filter:'all'};
+var busy=false;
+function $(id){return document.getElementById(id);}
+function L(){return T[state.lang];}
+function byId(id){for(var i=0;i<COUNTRIES.length;i++){if(COUNTRIES[i].id===id)return COUNTRIES[i];}return null;}
+function openTG(){var w=null;try{w=window.open(TG,'_blank','noopener');}catch(e){}if(!w){window.location.href=TG;}}
+
+/* ================= NAVIGATION (guaranteed to work) ================= */
+function go(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  closeModal();
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+  try{history.replaceState(null,'','#'+id);}catch(e){}
+  setActive(id);
+}
+function setActive(id){
+  document.querySelectorAll('[data-sec]').forEach(function(a){
+    a.classList.toggle('on',a.getAttribute('data-sec')===id);
+  });
+}
+document.addEventListener('click',function(e){
+  var t=e.target.closest?e.target.closest('[data-go]'):null;
+  if(!t){var p=e.target;while(p&&p!==document){if(p.getAttribute&&p.getAttribute('data-go')){t=p;break;}p=p.parentNode;}}
+  if(!t)return;
+  e.preventDefault();
+  go(t.getAttribute('data-go'));
+});
+
+/* ================= I18N APPLY ================= */
+function applyLang(l){
+  if(!T[l])l='ar';
+  state.lang=l;
+  try{localStorage.setItem('an7lang',l);}catch(e){}
+  var rtl=(l==='ar'||l==='ku');
+  document.documentElement.lang=l;
+  document.documentElement.dir=rtl?'rtl':'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=L()[el.getAttribute('data-i18n')]||'';});
+  document.querySelectorAll('[data-i18n-ph]').forEach(function(el){el.placeholder=L()[el.getAttribute('data-i18n-ph')]||'';});
+  document.title='MR.AN7 TRAVEL — '+L().brand_tag;
+  updateLangUI();renderDest();applyFilter();renderSelect();renderLocals();renderMarquee();renderNets();updateSummary();
+  if(state.modalId){openModal(state.modalId);}
+  $('searchInp').value='';
+}
+function updateLangUI(){
+  var cur=null;LANGS.forEach(function(x){if(x.id===state.lang)cur=x;});
+  $('langBtn').innerHTML='<span>'+cur.f+'</span> '+cur.n+' <span class="caret">▾</span>';
+  $('langMenu').innerHTML=LANGS.map(function(x){return '<button type="button" data-l="'+x.id+'" class="'+(x.id===state.lang?'on':'')+'">'+x.f+' '+x.n+'</button>';}).join('');
+}
+
+/* ================= RENDER ================= */
+function renderDest(){
+  var l=state.lang,f='',g='',i,c;
+  for(i=0;i<COUNTRIES.length;i++){c=COUNTRIES[i];if(c.sp){
+    f+='<div class="fcard" role="button" tabindex="0" onclick="openModal(\''+c.id+'\')" onkeydown="if(event.key===\'Enter\')openModal(\''+c.id+'\')"><span class="fchip"><span class="fl">'+c.flag+'</span></span><h3>'+c.nm[l]+'</h3><div class="cap">'+L().capital+': '+c.cp[l]+'</div><span class="pbadge">'+c.price+'$</span><span class="vfile">'+L().view_file+' ←</span></div>';
+  }}
+  for(i=0;i<COUNTRIES.length;i++){c=COUNTRIES[i];if(!c.sp){
+    g+='<div class="ccard" role="button" tabindex="0" data-id="'+c.id+'" onclick="openModal(\''+c.id+'\')" onkeydown="if(event.key===\'Enter\')openModal(\''+c.id+'\')"><span class="fl">'+c.flag+'</span><h4>'+c.nm[l]+'</h4><div class="cap">'+c.cp[l]+'</div><div class="pp">'+c.price+'$</div></div>';
+  }}
+  $('featGrid').innerHTML=f;
+  $('eurGrid').innerHTML=g;
+}
+function applyFilter(){
+  var q=($('searchInp').value||'').trim().toLowerCase(),f=state.filter,vis=0;
+  document.querySelectorAll('#eurGrid .ccard').forEach(function(el){
+    var c=byId(el.getAttribute('data-id'));if(!c)return;
+    var okF=(f==='all')||(f==='eu'&&c.eu)||(f==='sc'&&c.sc);
+    var hay=(c.nm.ar+' '+c.nm.en+' '+c.nm.ku+' '+c.nm.ru+' '+c.cp.ar+' '+c.cp.en).toLowerCase();
+    var show=okF&&(q===''||hay.indexOf(q)>-1);
+    el.style.display=show?'':'none';
+    if(show)vis++;
+  });
+  var nr=document.querySelector('#eurGrid .noresult');if(nr)nr.remove();
+  if(vis===0&&q!==''){var d=document.createElement('div');d.className='noresult';d.textContent='🔍 '+L().no_result;$('eurGrid').appendChild(d);}
+}
+function renderSelect(){
+  var l=state.lang,sel=$('fDest'),feat='',eur='',i,c;
+  for(i=0;i<COUNTRIES.length;i++){c=COUNTRIES[i];
+    var opt='<option value="'+c.id+'">'+c.flag+' '+c.nm[l]+' — '+c.price+'$</option>';
+    if(c.sp)feat+=opt;else eur+=opt;
+  }
+  sel.innerHTML='<option value="">'+L().f_select+'</option><optgroup label="'+L().feat_title+'">'+feat+'</optgroup><optgroup label="'+L().eur_title+'">'+eur+'</optgroup>';
+  sel.value=state.dest||'';
+}
+function renderLocals(){
+  var l=state.lang,h='',i;
+  for(i=0;i<LOCALS.length;i++){var m=LOCALS[i];
+    h+='<button type="button" class="lbtn" onclick="localPay()"><span class="ic" style="background:'+m.color+'">'+m.ic+'</span><span>'+m.nm[l]+'</span></button>';
+  }
+  $('localGrid').innerHTML=h;
+}
+function renderMarquee(){
+  var l=state.lang,items='',i;
+  for(i=0;i<COUNTRIES.length;i++){var c=COUNTRIES[i];items+='<span><span class="fl">'+c.flag+'</span> '+c.nm[l]+' <i>'+c.price+'$</i></span>';}
+  $('mtrack').innerHTML=items+items;
+}
+function currentNet(){for(var i=0;i<NETWORKS.length;i++){if(NETWORKS[i].id===state.net)return NETWORKS[i];}return NETWORKS[0];}
+function renderNets(){
+  var h='',i;
+  for(i=0;i<NETWORKS.length;i++){var n=NETWORKS[i];
+    h+='<button type="button" class="net'+(state.net===n.id?' on':'')+'" onclick="selectNet(\''+n.id+'\')"><span class="dot" style="background:'+n.color+'"></span>'+n.name+'</button>';
+  }
+  $('nets').innerHTML=h;
+  var cur=currentNet();
+  $('addrBox').textContent=cur.addr;
+  $('netName').textContent=cur.name+' — '+cur.chain;
+  var box=$('qrBox');box.innerHTML='';
+  if(typeof QRCode!=='undefined'){
+    try{new QRCode(box,{text:cur.addr,width:150,height:150,colorDark:'#0b1120',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});}
+    catch(e){box.innerHTML='<code>'+cur.addr+'</code>';}
+  }else{box.innerHTML='<code>'+cur.addr+'</code>';}
+}
+function updateSummary(){
+  var c=byId(state.dest);
+  $('sumDest').textContent=c?c.flag+' '+c.nm[state.lang]:'—';
+  $('sumPrice').textContent=c?c.price+'$':'—';
+  $('usdtAmount').textContent=(c?c.price:25)+'$';
+}
+
+/* ================= ACTIONS ================= */
+function selectNet(id){state.net=id;renderNets();}
+function localPay(){toast(L().local_redirect);openTG();}
+function openModal(id){
+  var c=byId(id);if(!c)return;
+  state.modalId=id;
+  var l=state.lang,badges='';
+  if(c.eu)badges+='<span class="mbadge">'+L().badge_eu+'</span>';
+  if(c.sc)badges+='<span class="mbadge">'+L().badge_schengen+'</span>';
+  badges+='<span class="mbadge" style="background:linear-gradient(135deg,#f7e8b0,var(--gold));color:#1a1204;border:none">'+c.price+'$</span>';
+  $('modalBody').innerHTML=
+    '<div class="mhead"><span class="fchip"><span class="fl">'+c.flag+'</span></span><div><h3>'+c.nm[l]+'</h3><div class="cap">'+L().capital+': '+c.cp[l]+'</div></div>'+
+    '<button type="button" class="mclose" aria-label="close" onclick="closeModal()">✕</button></div>'+
+    '<div class="mbadges">'+badges+'</div>'+
+    '<p style="color:var(--mut);font-size:.85rem;margin-bottom:10px">'+L().price_seat+': <b style="color:var(--gold2)">'+c.price+'$</b></p>'+
+    '<p style="color:var(--mut);font-size:.8rem;margin-bottom:8px">'+L().included_in+':</p>'+
+    '<ul class="inc" style="margin-bottom:20px"><li>'+L().s1_t+'</li><li>'+L().s2_t+'</li><li>'+L().s3_t+'</li><li>'+L().s4_t+'</li><li>'+L().s5_t+'</li></ul>'+
+    '<button type="button" class="btn btn-gold w100" onclick="pickDest(\''+c.id+'\')">'+L().book_now+' — '+c.price+'$</button>';
+  $('overlay').classList.add('show');
+}
+function closeModal(){state.modalId=null;$('overlay').classList.remove('show');}
+function pickDest(id){
+  var c=byId(id);if(!c)return;
+  state.dest=id;state.price=c.price;
+  $('fDest').value=id;$('fDest').classList.remove('err');
+  var errEl=$('fDest').parentElement.parentElement.querySelector('.ferr');if(errEl)errEl.textContent='';
+  updateSummary();closeModal();go('booking');
+}
+function copyText(t,msg){
+  var done=function(){toast(msg||L().copied);};
+  var fb=function(){
+    var ta=document.createElement('textarea');ta.value=t;
+    ta.style.position='fixed';ta.style.opacity='0';ta.style.left='0';ta.style.top='0';
+    document.body.appendChild(ta);ta.focus();ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    ta.remove();done();
+  };
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done).catch(fb);}else{fb();}
+}
+var toastTimer=null;
+function toast(m){var t=$('toastEl');t.textContent=m;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3400);}
+
+/* booking submit */
+$('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  if(busy)return;
+  var ok=true;
+  var fields=[
+    ['fName',function(v){return v.trim().length>1;}],
+    ['fCountry',function(v){return v.trim().length>1;}],
+    ['fWa',function(v){return v.replace(/\D/g,'').length>=7;}],
+    ['fTg',function(v){return v.trim().length>1;}],
+    ['fMail',function(v){return /^\S+@\S+\.\S+$/.test(v.trim());}],
+    ['fAge',function(v){return v!==''&&+v>10&&+v<80;}],
+    ['fDest',function(v){return v!=='';}]
+  ];
+  fields.forEach(function(pair){
+    var id=pair[0],test=pair[1],el=$(id),good=test(el.value);
+    el.classList.toggle('err',!good);
+    var errEl=el.parentElement.parentElement.querySelector('.ferr');
+    if(errEl)errEl.textContent=!good?(id==='fMail'?L().invalid_mail:L().req):'';
+    if(!good)ok=false;
+  });
+  if(!ok){var firstErr=document.querySelector('.err');if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  var c=byId($('fDest').value);if(!c)return;
+  busy=true;$('submitBtn').disabled=true;
+  state.dest=c.id;state.price=c.price;state.booked=true;
+  var l=state.lang;
+  var msg='🎫 MR.AN7 TRAVEL — '+L().new_book+'\n'+
+    '👤 '+L().f_name+': '+$('fName').value.trim()+'\n'+
+    '🌍 '+L().f_country+': '+$('fCountry').value.trim()+'\n'+
+    '📱 '+L().f_wa+': '+$('fWa').value.trim()+'\n'+
+    '✈️ '+L().f_tg+': '+$('fTg').value.trim()+'\n'+
+    '📧 '+L().f_mail+': '+$('fMail').value.trim()+'\n'+
+    '🎂 '+L().f_age+': '+$('fAge').value+'\n'+
+    '🗺️ '+L().dest_lbl+': '+c.nm[l]+' '+c.flag+'\n'+
+    '💰 '+L().price_lbl+': '+c.price+'$';
+  copyText(msg,L().msg_copied);
+  openTG();
+  setSteps();updateSummary();
+  toast(L().booked_toast);
+  setTimeout(function(){go('payment');},800);
+  setTimeout(function(){busy=false;$('submitBtn').disabled=false;},2500);
+});
+function setSteps(){
+  $('st1').className='step '+(state.booked?'done':'active');
+  $('st2').className='step '+(state.booked?'active':'');
+  $('st3').className='step '+(state.receiptSent?'done':'');
+}
+
+/* receipt */
+function showReceipt(f){
+  if(!f||!/^image\//.test(f.type)){toast(L().upload_first);return;}
+  var r=new FileReader();
+  r.onload=function(ev){state.receipt=ev.target.result;var p=$('receiptPrev');p.src=state.receipt;p.style.display='inline-block';toast(L().receipt_added);};
+  r.readAsDataURL(f);
+}
+$('receiptInput').addEventListener('change',function(e){showReceipt(e.target.files&&e.target.files[0]);});
+$('rcbox').addEventListener('dragover',function(e){e.preventDefault();$('rcbox').classList.add('drag');});
+$('rcbox').addEventListener('dragleave',function(){$('rcbox').classList.remove('drag');});
+$('rcbox').addEventListener('drop',function(e){e.preventDefault();$('rcbox').classList.remove('drag');showReceipt(e.dataTransfer.files&&e.dataTransfer.files[0]);});
+$('sendReceipt').addEventListener('click',function(){
+  if(busy)return;
+  if(!state.booked){toast(L().choose_dest_first);go('booking');return;}
+  if(!state.receipt){toast(L().upload_first);return;}
+  busy=true;$('sendReceipt').disabled=true;
+  var l=state.lang,c=byId(state.dest),n=currentNet();
+  var msg='💰 MR.AN7 TRAVEL — '+L().pay_notice+'\n'+
+    '👤 '+L().f_name+': '+$('fName').value.trim()+'\n'+
+    '🗺️ '+L().dest_lbl+': '+(c?c.nm[l]+' '+c.flag:'—')+'\n'+
+    '💵 '+L().amount_t+': '+(c?c.price:25)+'$\n'+
+    '🔗 '+L().network_lbl+': '+n.name+'\n'+
+    L().receipt_attached;
+  copyText(msg,L().msg_copied);
+  openTG();
+  state.receiptSent=true;setSteps();
+  toast(L().attach_note);
+  setTimeout(function(){busy=false;$('sendReceipt').disabled=false;},2500);
+});
+$('copyAddr').addEventListener('click',function(){copyText(currentNet().addr);});
+$('fDest').addEventListener('change',function(e){
+  state.dest=e.target.value||null;
+  state.price=state.dest?byId(state.dest).price:0;
+  updateSummary();
+  e.target.classList.remove('err');
+  var errEl=e.target.parentElement.parentElement.querySelector('.ferr');if(errEl)errEl.textContent='';
+});
+['fName','fCountry','fWa','fTg','fMail','fAge'].forEach(function(id){
+  $(id).addEventListener('input',function(e){
+    e.target.classList.remove('err');
+    var errEl=e.target.parentElement.parentElement.querySelector('.ferr');if(errEl)errEl.textContent='';
+  });
+});
+
+/* search + chips */
+$('searchInp').addEventListener('input',applyFilter);
+$('chipsRow').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.chip'):null;
+  if(!b){var p=e.target;while(p&&p!==e.currentTarget){if(p.className&&String(p.className).indexOf('chip')>-1){b=p;break;}p=p.parentNode;}}
+  if(!b)return;
+  state.filter=b.getAttribute('data-f');
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===b);});
+  applyFilter();
+});
+
+/* language dropdown */
+$('langBtn').addEventListener('click',function(e){e.stopPropagation();$('langDd').classList.toggle('open');});
+$('langMenu').addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('button[data-l]'):null;
+  if(!b){var p=e.target;while(p&&p!==e.currentTarget){if(p.getAttribute&&p.getAttribute('data-l')){b=p;break;}p=p.parentNode;}}
+  if(!b)return;
+  applyLang(b.getAttribute('data-l'));
+  $('langDd').classList.remove('open');
+});
+document.addEventListener('click',function(e){if(!$('langDd').contains(e.target))$('langDd').classList.remove('open');});
+
+/* overlay close */
+$('overlay').addEventListener('click',function(e){if(e.target===$('overlay'))closeModal();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeModal();$('langDd').classList.remove('open');}});
+
+/* stars */
+(function(){var h='',i;for(i=0;i<46;i++){var s=(Math.random()*1.8+0.7).toFixed(1);h+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;width:'+s+'px;height:'+s+'px;animation-duration:'+(Math.random()*3+2).toFixed(1)+'s;animation-delay:'+(Math.random()*4).toFixed(1)+'s"></i>';}$('stars').innerHTML=h;})();
+
+/* progress bar */
+window.addEventListener('scroll',function(){
+  var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+  $('progress').style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+},{passive:true});
+
+/* counters */
+function animCount(el){
+  if(el.dataset.done)return;el.dataset.done='1';
+  var t=+el.getAttribute('data-count'),s=null;
+  function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1200,1);el.textContent=Math.round(t*(p*(2-p)));if(p<1)requestAnimationFrame(f);else el.textContent=t;}
+  requestAnimationFrame(f);
+}
+
+/* observers */
+var secs=['home','services','destinations','booking','payment','contact'];
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)setActive(en.target.id);});},{threshold:.2});
+  secs.forEach(function(s){var el=document.getElementById(s);if(el)io.observe(el);});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('on');ro.unobserve(en.target);}});},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el);});
+  var co=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){animCount(en.target);co.unobserve(en.target);}});},{threshold:.6});
+  document.querySelectorAll('.cnt').forEach(function(el){co.observe(el);});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('on');});
+  document.querySelectorAll('.cnt').forEach(function(el){el.textContent=el.getAttribute('data-count');});
+}
+
+/* init */
+try{
+  applyLang(state.lang);
+  setSteps();
+  setActive('home');
+}catch(err){if(window.console)console.error(err);}
+</script>
+</body>
+</html>
